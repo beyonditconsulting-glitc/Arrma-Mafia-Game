@@ -1,0 +1,208 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/><title>ARRMA Mafia • RC Arcade</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: #101113;
+    color: #fafafa;
+    margin: 0;
+    font:
+      15px Arial,
+      sans-serif;
+    --red: #ff422c;
+  }
+  main,
+  header {
+    width: min(1160px, 93%);
+    margin: auto;
+  }
+  header,
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  header {
+    height: 78px;
+  }
+  strong,
+  h1,
+  h2,
+  h3 {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-weight: 1000;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+  strong {
+    font-size: clamp(18px, 3vw, 28px);
+  }
+  em,
+  svg {
+    color: var(--red);
+  }
+  button,
+  select {
+    cursor: pointer;
+    background: #222429;
+    border: 1px solid #383a40;
+    color: white;
+    border-radius: 7px;
+    padding: 13px 17px;
+    font: bold 13px Arial;
+    text-transform: uppercase;
+    touch-action: none;
+  }
+  button:hover,
+  button.on {
+    border-color: var(--red);
+    background: #352422;
+  }
+  button:active {
+    transform: scale(0.97);
+  }
+  .go {
+    background: #ef3520;
+    border: none;
+    padding: 16px 26px;
+  }
+  .go:hover {
+    background: #fe5236;
+  }
+  section {
+    border-radius: 14px;
+    border: 1px solid #38393c;
+    background: #191a1e;
+    padding: 4%;
+  }
+  .hero {
+    background:
+      linear-gradient(90deg, #08090bf5, transparent 78%),
+      url(park.jpg) center 46% / cover;
+    padding: 5% 4%;
+  }
+  small {
+    font: bold 11px Arial;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #bbb;
+  }
+  h1 {
+    font-size: clamp(46px, 8vw, 106px);
+    line-height: 0.95;
+    margin: 20px 0 12px;
+  }
+  p {
+    color: #ccc;
+    line-height: 1.45;
+    margin: 10px 0 24px;
+  }
+  h2 {
+    font-size: 26px;
+    margin: 26px 0 16px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .tile {
+    text-align: left;
+    padding: 20px;
+    background: linear-gradient(135deg, #24262a, #18191d);
+    position: relative;
+  }
+  .tile:after {
+    content: "↗";
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    color: #aaa;
+    font-size: 18px;
+  }
+  h3 {
+    font-size: 21px;
+    margin: 13px 0 5px;
+  }
+  .tile span {
+    font: 14px Arial;
+    text-transform: none;
+    color: #aaa;
+  }
+  canvas {
+    width: 100%;
+    display: block;
+    border-radius: 9px;
+    max-height: 60vh;
+    object-fit: contain;
+    background: #111;
+  }
+  .pad {
+    display: flex;
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .pad button {
+    flex: 1;
+    padding: 20px 4px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  section button,
+  select {
+    margin: 5px;
+  }
+  b {
+    color: #ffcb6e;
+  }
+  body.play header {
+    height: 52px;
+  }
+  @media (max-width: 750px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .tile {
+      padding: 14px;
+    }
+    h3 {
+      font-size: 17px;
+    }
+    .hero {
+      padding-top: 120px;
+      background-image:
+        linear-gradient(0deg, #08090b, transparent 95%), url(park.jpg);
+      background-position: 65% center;
+    }
+    header button {
+      padding: 9px;
+    }
+    section {
+      padding: 14px;
+    }
+    .play h2 {
+      font-size: 19px;
+      margin: 6px 0;
+    }
+    .play p {
+      font-size: 13px;
+      margin: 5px;
+    }
+  }
+</style>
+<header>
+  <strong onclick="home()" style="cursor: pointer"
+    ><em>/// ARRMA</em> MAFIA</strong
+  >
+  <div><b id="cash"></b>　<button onclick="openMode(4)">⚙ Garage</button></div>
+</header>
+<main id="app"></main>
+<script src="game.js"></script>
